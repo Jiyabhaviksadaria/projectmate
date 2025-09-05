@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Create Project - ProjectMate{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <div class="form-card fade-in">
+        <div class="form-header">
+            <h1>Create New Project</h1>
+            <p>Share your project idea and find collaborators</p>
+        </div>
+        
+        <form method="POST" class="project-form">
+            <div class="form-group">
+                <label for="title">Project Title</label>
+                <input type="text" name="title" id="title" required class="form-input" 
+                       placeholder="Enter your project title">
+            </div>
+            
+            <div class="form-group">
+                <label for="purpose">Purpose</label>
+                <textarea name="purpose" id="purpose" required class="form-input form-textarea" 
+                          placeholder="What is the purpose of your project?"></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="problem_statement">Problem Statement</label>
+                <textarea name="problem_statement" id="problem_statement" required class="form-input form-textarea" 
+                          placeholder="What problem does your project solve?"></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="domain">Domain</label>
+                <select name="domain" id="domain" required class="form-select">
+                    <option value="">Select Domain</option>
+                    <option value="Web Development">Web Development</option>
+                    <option value="Mobile App">Mobile App</option>
+                    <option value="AI/ML">AI/ML</option>
+                    <option value="Data Science">Data Science</option>
+                    <option value="Game Development">Game Development</option>
+                    <option value="IoT">IoT</option>
+                    <option value="Blockchain">Blockchain</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="skills_required">Skills Required</label>
+                <input type="text" name="skills_required" id="skills_required" required class="form-input" 
+                       placeholder="e.g., React, Node.js, Python, UI/UX Design">
+                <small class="form-help">Separate skills with commas</small>
+            </div>
+            
+            <div class="form-group">
+                <label for="skills_have">Skills You Have</label>
+                <input type="text" name="skills_have" id="skills_have" required class="form-input" 
+                       placeholder="e.g., Frontend Development, API Design, Database">
+                <small class="form-help">Separate skills with commas</small>
+            </div>
+            
+            <div class="form-actions">
+                <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">Cancel</a>
+                <button type="submit" class="btn btn-primary glow-btn">Create Project</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

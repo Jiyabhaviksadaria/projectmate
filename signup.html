@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Sign Up - ProjectMate{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card fade-in">
+        <div class="auth-header">
+            <h1>Join ProjectMate</h1>
+            <p>Create your account and start collaborating</p>
+        </div>
+        
+        <form method="POST" class="auth-form">
+            <div class="form-group">
+                <input type="text" name="username" placeholder="Username" required class="form-input">
+            </div>
+            
+            <div class="form-group">
+                <input type="password" name="password" placeholder="Password" required class="form-input">
+            </div>
+            
+            <div class="form-group">
+                <textarea name="bio" placeholder="Tell us about yourself..." class="form-input form-textarea"></textarea>
+            </div>
+            
+            <div class="form-group">
+                <input type="text" name="skills" placeholder="Your skills (comma separated)" class="form-input">
+            </div>
+            
+            <div class="form-group">
+                <input type="text" name="social_links" placeholder="Social links (LinkedIn, GitHub, etc.)" class="form-input">
+            </div>
+            
+            <button type="submit" class="btn btn-primary glow-btn">Create Account</button>
+        </form>
+        
+        <div class="auth-footer">
+            <p>Already have an account? <a href="{{ url_for('login') }}" class="auth-link">Sign in</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}

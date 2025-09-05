@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Join Requests - ProjectMate{% endblock %}
+
+{% block content %}
+<div class="requests-container">
+    <div class="requests-header fade-in">
+        <h1>Join Requests</h1>
+        <p>Manage requests to join your projects</p>
+    </div>
+    
+    <div class="requests-list">
+        {% for request in requests %}
+        <div class="request-card slide-up">
+            <div class="request-info">
+                <h3>{{ request[4] }}</h3>
+                <p><strong>From:</strong> {{ request[5] }}</p>
+                <p><strong>Project:</strong> {{ request[3] }}</p>
+                <p><strong>Requested:</strong> {{ request[6] }}</p>
+            </div>
+            
+            <div class="request-actions">
+                <a href="{{ url_for('handle_join_request', request_id=request[0], action='accept') }}" 
+                   class="btn btn-success glow-btn">Accept</a>
+                <a href="{{ url_for('handle_join_request', request_id=request[0], action='reject') }}" 
+                   class="btn btn-danger">Reject</a>
+            </div>
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <p>No pending join requests.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

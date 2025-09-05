@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}Explore Projects - ProjectMate{% endblock %}
+
+{% block content %}
+<div class="explore-container">
+    <div class="explore-header fade-in">
+        <h1>Explore Projects</h1>
+        <p>Find amazing projects to collaborate on</p>
+    </div>
+    
+    <div class="filters-section slide-up">
+        <form method="GET" class="filters-form">
+            <div class="filter-group">
+                <input type="text" name="search" placeholder="Search projects..." 
+                       value="{{ request.args.get('search', '') }}" class="form-input">
+            </div>
+            
+            <div class="filter-group">
+                <select name="domain" class="form-select">
+                    <option value="">All Domains</option>
+                    <option value="Web Development" {% if request.args.get('domain') == 'Web Development' %}selected{% endif %}>Web Development</option>
+                    <option value="Mobile App" {% if request.args.get('domain') == 'Mobile App' %}selected{% endif %}>Mobile App</option>
+                    <option value="AI/ML" {% if request.args.get('domain') == 'AI/ML' %}selected{% endif %}>AI/ML</option>
+                    <option value="Data Science" {% if request.args.get('domain') == 'Data Science' %}selected{% endif %}>Data Science</option>
+                    <option value="Game Development" {% if request.args.get('domain') == 'Game Development' %}selected{% endif %}>Game Development</option>
+                    <option value="IoT" {% if request.args.get('domain') == 'IoT' %}selected{% endif %}>IoT</option>
+                    <option value="Blockchain" {% if request.args.get('domain') == 'Blockchain' %}selected{% endif %}>Blockchain</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <input type="text" name="skills" placeholder="Filter by skills..." 
+                       value="{{ request.args.get('skills', '') }}" class="form-input">
+            </div>
+            
+            <button type="submit" class="btn btn-primary">Filter</button>
+        </form>
+    </div>
+    
+    <div class="projects-grid">
+        {% for project in projects %}
+        <div class="project-card slide-up">
+            <div class="project-header">
+                <h3>{{ project[1] }}</h3>
+                <div class="project-creator">by {{ project[8] }}</div>
+            </div>
+            
+            <div class="project-content">
+                <p class="project-purpose">{{ project[2] }}</p>
+                <div class="project-problem">
+                    <strong>Problem:</strong> {{ project[3] }}
+                </div>
+                <div class="project-domain">{{ project[4] }}</div>
+                
+                <div class="skills-section">
+                    <div class="skills-required">
+                        <strong>Skills Needed:</strong>
+                        <div class="skills-tags">
+                            {% for skill in project[5].split(',') %}
+                                <span class="skill-tag skill-required">{{ skill.strip() }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    
+                    <div class="skills-have">
+                        <strong>Skills Available:</strong>
+                        <div class="skills-tags">
+                            {% for skill in project[6].split(',') %}
+                                <span class="skill-tag skill-available">{{ skill.strip() }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="project-actions">
+                <a href="{{ url_for('send_join_request', project_id=project[0]) }}" 
+                   class="btn btn-primary glow-btn">Send Join Request</a>
+            </div>
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <p>No projects found. Try adjusting your filters or <a href="{{ url_for('create_project') }}">create a new project</a>!</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

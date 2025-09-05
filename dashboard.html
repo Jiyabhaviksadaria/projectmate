@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - ProjectMate{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="dashboard-header fade-in">
+        <h1>Welcome back, {{ session.username }}!</h1>
+        <p>Manage your projects and collaborations</p>
+    </div>
+    
+    <div class="dashboard-grid">
+        <section class="dashboard-section slide-up">
+            <div class="section-header">
+                <h2>My Projects</h2>
+                <a href="{{ url_for('create_project') }}" class="btn btn-primary">Create New</a>
+            </div>
+            
+            <div class="projects-grid">
+                {% for project in my_projects %}
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3>{{ project[1] }}</h3>
+                        <div class="project-actions">
+                            <a href="{{ url_for('edit_project', project_id=project[0]) }}" class="btn btn-sm">Edit</a>
+                            <a href="{{ url_for('delete_project', project_id=project[0]) }}" 
+                               class="btn btn-sm btn-danger" 
+                               onclick="return confirm('Are you sure?')">Delete</a>
+                        </div>
+                    </div>
+                    <p class="project-purpose">{{ project[2] }}</p>
+                    <div class="project-domain">{{ project[4] }}</div>
+                    <div class="skills-tags">
+                        {% for skill in project[5].split(',') %}
+                            <span class="skill-tag">{{ skill.strip() }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% else %}
+                <div class="empty-state">
+                    <p>No projects yet. <a href="{{ url_for('create_project') }}">Create your first project!</a></p>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+        
+        <section class="dashboard-section slide-up">
+            <div class="section-header">
+                <h2>Joined Projects</h2>
+            </div>
+            
+            <div class="projects-grid">
+                {% for project in joined_projects %}
+                <div class="project-card">
+                    <h3>{{ project[1] }}</h3>
+                    <p class="project-purpose">{{ project[2] }}</p>
+                    <div class="project-domain">{{ project[4] }}</div>
+                </div>
+                {% else %}
+                <div class="empty-state">
+                    <p>No joined projects yet. <a href="{{ url_for('explore') }}">Explore projects!</a></p>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+        
+        <section class="dashboard-section slide-up">
+            <div class="section-header">
+                <h2>Collaboration Rooms</h2>
+            </div>
+            
+            <div class="collab-rooms">
+                {% for room in collab_rooms %}
+                <div class="collab-room-card">
+                    <h3>{{ room[5] }}</h3>
+                    <p>Collaboration Room</p>
+                    <a href="{{ url_for('collab_room', room_id=room[0]) }}" class="btn btn-primary">Enter Room</a>
+                </div>
+                {% else %}
+                <div class="empty-state">
+                    <p>No collaboration rooms yet. Join projects to start collaborating!</p>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+    </div>
+</div>
+{% endblock %}

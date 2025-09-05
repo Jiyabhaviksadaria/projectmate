@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+
+{% block title %}Collaboration Room - ProjectMate{% endblock %}
+
+{% block content %}
+<div class="collab-container">
+    <div class="collab-header fade-in">
+        <h1>{{ room[5] }}</h1>
+        <p>Collaboration Room</p>
+    </div>
+    
+    <div class="collab-content">
+        <div class="collab-toolbar">
+            <button id="bold-btn" class="toolbar-btn">B</button>
+            <button id="italic-btn" class="toolbar-btn">I</button>
+            <button id="underline-btn" class="toolbar-btn">U</button>
+            <input type="file" id="image-upload" accept="image/*" style="display: none;">
+            <button id="image-btn" class="toolbar-btn">📷</button>
+            <div class="collab-status" id="collab-status">Connected</div>
+        </div>
+        
+        <div class="collab-editor" 
+             id="collab-editor" 
+             contenteditable="true" 
+             placeholder="Start collaborating...">{{ room[3] or '' }}</div>
+    </div>
+</div>
+
+<script>
+const socket = io();
+const roomId = {{ room_id }};
+const editor = document.getElementById('collab-editor');
+const status = document.getElementById('collab-status');
+
+// Join room
+socket.emit('join', {room: roomId});
+
+// Handle status updates
+socket.on('status', function(data) {
+    status.textContent = data.msg;
+    setTimeout(() => {
+        status.textContent = 'Connected';
+    }, 3000);
+});
+
+// Handle incoming messages
+socket.on('message', function(data) {
+    if (data.username !== '{{ session.username }}') {
+        editor.innerHTML = data.notes;
+    }
+});
+
+// Send updates when content changes
+let timeout;
+editor.addEventListener('input', function() {
+    clearTimeout(timeout);
+    timeout = setTimeout(() => {
+        socket.emit('message', {
+            room: roomId,
+            notes: editor.innerHTML
+        });
+    }, 1000);
+});
+
+// Toolbar functionality
+document.getElementById('bold-btn').addEventListener('click', () => {
+    document.execCommand('bold');
+});
+
+document.getElementById('italic-btn').addEventListener('click', () => {
+    document.execCommand('italic');
+});
+
+document.getElementById('underline-btn').addEventListener('click', () => {
+    document.execCommand('underline');
+});
+
+document.getElementById('image-btn').addEventListener('click', () => {
+    document.getElementById('image-upload').click();
+});
+
+document.getElementById('image-upload').addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (file) {
+        const formData = new FormData();
+        formData.append('image', file);
+        
+        fetch('/upload_image', {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.url) {
+                const img = document.createElement('img');
+                img.src = data.url;
+                img.style.maxWidth = '100%';
+                img.style.height = 'auto';
+                editor.appendChild(img);
+                
+                // Trigger update
+                socket.emit('message', {
+                    room: roomId,
+                    notes: editor.innerHTML
+                });
+            }
+        })
+        .catch(error => {
+            console.error('Error uploading image:', error);
+        });
+    }
+});
+
+// Leave room when page unloads
+window.addEventListener('beforeunload', () => {
+    socket.emit('leave', {room: roomId});
+});
+</script>
+{% endblock %}
